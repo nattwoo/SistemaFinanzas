@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama de relaciones de la base de datos</title>
+  <desc id="description">Diagrama entidad-relación con usuarios, transacciones, categorías, presupuestos, metas y aportes a metas.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #243247; }
+      .canvas { fill: #f3f6fa; }
+      .table { fill: #fff; stroke: #b8c5d6; stroke-width: 2; }
+      .heading { fill: #e8eff8; }
+      .table-name { font-size: 19px; font-weight: 700; letter-spacing: .4px; }
+      .column { font-size: 16px; }
+      .type { font-size: 14px; fill: #65758b; }
+      .rule { stroke: #e3e9f0; stroke-width: 1; }
+      .connector { fill: none; stroke: #61758f; stroke-width: 2.5; }
+      .rel-label { font-size: 14px; font-weight: 700; fill: #40546e; }
+      .key-pk { fill: #d97706; font-size: 12px; font-weight: 700; }
+      .key-fk { fill: #2563eb; font-size: 12px; font-weight: 700; }
+      .key-uk { fill: #7c3aed; font-size: 12px; font-weight: 700; }
+      .hint { font-size: 15px; fill: #596b82; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#61758f"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#21334d" flood-opacity=".10"/>
+    </filter>
+  </defs>
+
+  <rect class="canvas" width="1600" height="1200"/>
+  <text x="70" y="42" font-size="25" font-weight="700">Base de datos · Finanzas</text>
+  <text class="hint" x="70" y="66">PK clave primaria · FK clave foránea · UK valor único</text>
+
+  <g class="connector">
+    <path d="M 450 250 H 610" marker-end="url(#arrow)"/>
+    <path d="M 1150 245 H 1080 V 420 H 1040" marker-end="url(#arrow)"/>
+    <path d="M 260 428 V 680" marker-end="url(#arrow)"/>
+    <path d="M 450 370 H 530 V 820 H 610" marker-end="url(#arrow)"/>
+    <path d="M 1335 352 V 550 H 825 V 680" marker-end="url(#arrow)"/>
+    <path d="M 450 900 H 520 V 1080 H 1335 V 1030" marker-end="url(#arrow)"/>
+  </g>
+  <g class="rel-label">
+    <text x="460" y="239">1</text><text x="590" y="239">N</text>
+    <text x="1120" y="232">1</text><text x="1045" y="410">N</text>
+    <text x="270" y="448">1</text><text x="270" y="670">N</text>
+    <text x="460" y="359">1</text><text x="590" y="809">N</text>
+    <text x="1345" y="375">1</text><text x="835" y="670">N</text>
+    <text x="460" y="889">1</text><text x="1345" y="1020">N</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="70" y="80" width="380" height="348" rx="8"/>
+    <path class="heading" d="M 78 80 H 442 Q 450 80 450 88 V 132 H 70 V 88 Q 70 80 78 80 Z"/>
+    <text class="table-name" x="92" y="113">USERS</text>
+    <path class="rule" d="M 70 132 H 450 M 70 169 H 450 M 70 206 H 450 M 70 243 H 450 M 70 280 H 450 M 70 317 H 450 M 70 354 H 450 M 70 391 H 450"/>
+    <text class="key-pk" x="91" y="157">PK</text><text class="column" x="126" y="157">id</text><text class="type" x="420" y="157" text-anchor="end">integer</text>
+    <text class="column" x="91" y="194">name</text><text class="type" x="420" y="194" text-anchor="end">string</text>
+    <text class="key-uk" x="91" y="231">UK</text><text class="column" x="126" y="231">email</text><text class="type" x="420" y="231" text-anchor="end">string</text>
+    <text class="column" x="91" y="268">email_verified_at</text><text class="type" x="420" y="268" text-anchor="end">timestamp?</text>
+    <text class="column" x="91" y="305">password</text><text class="type" x="420" y="305" text-anchor="end">string</text>
+    <text class="column" x="91" y="342">remember_token</text><text class="type" x="420" y="342" text-anchor="end">string?</text>
+    <text class="column" x="91" y="379">created_at</text><text class="type" x="420" y="379" text-anchor="end">timestamp?</text>
+    <text class="column" x="91" y="416">updated_at</text><text class="type" x="420" y="416" text-anchor="end">timestamp?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="610" y="70" width="430" height="396" rx="8"/>
+    <path class="heading" d="M 618 70 H 1032 Q 1040 70 1040 78 V 122 H 610 V 78 Q 610 70 618 70 Z"/>
+    <text class="table-name" x="632" y="103">TRANSACTIONS</text>
+    <path class="rule" d="M 610 122 H 1040 M 610 160 H 1040 M 610 198 H 1040 M 610 236 H 1040 M 610 274 H 1040 M 610 312 H 1040 M 610 350 H 1040 M 610 388 H 1040 M 610 426 H 1040"/>
+    <text class="key-pk" x="631" y="148">PK</text><text class="column" x="666" y="148">id</text><text class="type" x="1010" y="148" text-anchor="end">integer</text>
+    <text class="key-fk" x="631" y="186">FK</text><text class="column" x="666" y="186">user_id</text><text class="type" x="1010" y="186" text-anchor="end">integer</text>
+    <text class="key-fk" x="631" y="224">FK</text><text class="column" x="666" y="224">category_id</text><text class="type" x="1010" y="224" text-anchor="end">integer</text>
+    <text class="column" x="631" y="262">type</text><text class="type" x="1010" y="262" text-anchor="end">string(10)</text>
+    <text class="column" x="631" y="300">amount</text><text class="type" x="1010" y="300" text-anchor="end">decimal(12,2)</text>
+    <text class="column" x="631" y="338">occurred_at</text><text class="type" x="1010" y="338" text-anchor="end">datetime</text>
+    <text class="column" x="631" y="376">description</text><text class="type" x="1010" y="376" text-anchor="end">text?</text>
+    <text class="column" x="631" y="414">created_at</text><text class="type" x="1010" y="414" text-anchor="end">timestamp?</text>
+    <text class="column" x="631" y="452">updated_at</text><text class="type" x="1010" y="452" text-anchor="end">timestamp?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="1150" y="70" width="380" height="282" rx="8"/>
+    <path class="heading" d="M 1158 70 H 1522 Q 1530 70 1530 78 V 122 H 1150 V 78 Q 1150 70 1158 70 Z"/>
+    <text class="table-name" x="1172" y="103">CATEGORIES</text>
+    <path class="rule" d="M 1150 122 H 1530 M 1150 160 H 1530 M 1150 198 H 1530 M 1150 236 H 1530 M 1150 274 H 1530 M 1150 312 H 1530"/>
+    <text class="key-pk" x="1171" y="148">PK</text><text class="column" x="1206" y="148">id</text><text class="type" x="1500" y="148" text-anchor="end">integer</text>
+    <text class="column" x="1171" y="186">name</text><text class="type" x="1500" y="186" text-anchor="end">string</text>
+    <text class="column" x="1171" y="224">type</text><text class="type" x="1500" y="224" text-anchor="end">string(10)</text>
+    <text class="column" x="1171" y="262">color</text><text class="type" x="1500" y="262" text-anchor="end">string(7)</text>
+    <text class="column" x="1171" y="300">created_at</text><text class="type" x="1500" y="300" text-anchor="end">timestamp?</text>
+    <text class="column" x="1171" y="338">updated_at</text><text class="type" x="1500" y="338" text-anchor="end">timestamp?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="70" y="680" width="380" height="348" rx="8"/>
+    <path class="heading" d="M 78 680 H 442 Q 450 680 450 688 V 732 H 70 V 688 Q 70 680 78 680 Z"/>
+    <text class="table-name" x="92" y="713">GOALS</text>
+    <path class="rule" d="M 70 732 H 450 M 70 769 H 450 M 70 806 H 450 M 70 843 H 450 M 70 880 H 450 M 70 917 H 450 M 70 954 H 450 M 70 991 H 450"/>
+    <text class="key-pk" x="91" y="757">PK</text><text class="column" x="126" y="757">id</text><text class="type" x="420" y="757" text-anchor="end">integer</text>
+    <text class="key-fk" x="91" y="794">FK</text><text class="column" x="126" y="794">user_id</text><text class="type" x="420" y="794" text-anchor="end">integer</text>
+    <text class="column" x="91" y="831">name</text><text class="type" x="420" y="831" text-anchor="end">string(80)</text>
+    <text class="column" x="91" y="868">target_amount</text><text class="type" x="420" y="868" text-anchor="end">decimal(12,2)</text>
+    <text class="column" x="91" y="905">deadline</text><text class="type" x="420" y="905" text-anchor="end">date</text>
+    <text class="column" x="91" y="942">image_path</text><text class="type" x="420" y="942" text-anchor="end">string?</text>
+    <text class="column" x="91" y="979">created_at</text><text class="type" x="420" y="979" text-anchor="end">timestamp?</text>
+    <text class="column" x="91" y="1016">updated_at</text><text class="type" x="420" y="1016" text-anchor="end">timestamp?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="610" y="680" width="430" height="282" rx="8"/>
+    <path class="heading" d="M 618 680 H 1032 Q 1040 680 1040 688 V 732 H 610 V 688 Q 610 680 618 680 Z"/>
+    <text class="table-name" x="632" y="713">BUDGETS</text>
+    <path class="rule" d="M 610 732 H 1040 M 610 770 H 1040 M 610 808 H 1040 M 610 846 H 1040 M 610 884 H 1040 M 610 922 H 1040"/>
+    <text class="key-pk" x="631" y="758">PK</text><text class="column" x="666" y="758">id</text><text class="type" x="1010" y="758" text-anchor="end">integer</text>
+    <text class="key-fk" x="631" y="796">FK</text><text class="column" x="666" y="796">user_id</text><text class="type" x="1010" y="796" text-anchor="end">integer</text>
+    <text class="key-fk" x="631" y="834">FK</text><text class="column" x="666" y="834">category_id</text><text class="type" x="1010" y="834" text-anchor="end">integer</text>
+    <text class="column" x="631" y="872">amount</text><text class="type" x="1010" y="872" text-anchor="end">decimal(12,2)</text>
+    <text class="column" x="631" y="910">created_at</text><text class="type" x="1010" y="910" text-anchor="end">timestamp?</text>
+    <text class="column" x="631" y="948">updated_at</text><text class="type" x="1010" y="948" text-anchor="end">timestamp?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="table" x="1150" y="680" width="380" height="319" rx="8"/>
+    <path class="heading" d="M 1158 680 H 1522 Q 1530 680 1530 688 V 732 H 1150 V 688 Q 1150 680 1158 680 Z"/>
+    <text class="table-name" x="1172" y="713">GOAL_CONTRIBUTIONS</text>
+    <path class="rule" d="M 1150 732 H 1530 M 1150 770 H 1530 M 1150 808 H 1530 M 1150 846 H 1530 M 1150 884 H 1530 M 1150 922 H 1530 M 1150 960 H 1530"/>
+    <text class="key-pk" x="1171" y="758">PK</text><text class="column" x="1206" y="758">id</text><text class="type" x="1500" y="758" text-anchor="end">integer</text>
+    <text class="key-fk" x="1171" y="796">FK</text><text class="column" x="1206" y="796">goal_id</text><text class="type" x="1500" y="796" text-anchor="end">integer</text>
+    <text class="column" x="1171" y="834">amount</text><text class="type" x="1500" y="834" text-anchor="end">decimal(12,2)</text>
+    <text class="column" x="1171" y="872">note</text><text class="type" x="1500" y="872" text-anchor="end">string(255)?</text>
+    <text class="column" x="1171" y="910">contributed_at</text><text class="type" x="1500" y="910" text-anchor="end">datetime</text>
+    <text class="column" x="1171" y="948">created_at</text><text class="type" x="1500" y="948" text-anchor="end">timestamp?</text>
+    <text class="column" x="1171" y="986">updated_at</text><text class="type" x="1500" y="986" text-anchor="end">timestamp?</text>
+  </g>
+</svg>

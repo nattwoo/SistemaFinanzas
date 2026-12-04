@@ -1,0 +1,651 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+/* Vistas Blade y clases armadas en PHP (p. ej. budget_status() en app/helpers.php) */
+@source '../views';
+@source '../js';
+@source '../../app';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    --background: hsl(0, 0%, 100%);
+    --foreground: hsl(0, 0%, 3.9%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(0, 0%, 3.9%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(0, 0%, 3.9%);
+    --primary: hsl(0, 0%, 9%);
+    --primary-foreground: hsl(0, 0%, 98%);
+    --secondary: hsl(0, 0%, 96.1%);
+    --secondary-foreground: hsl(0, 0%, 9%);
+    --muted: hsl(0, 0%, 96.1%);
+    --muted-foreground: hsl(0, 0%, 45.1%);
+    --accent: hsl(0, 0%, 96.1%);
+    --accent-foreground: hsl(0, 0%, 9%);
+    --destructive: hsl(0, 84.2%, 60.2%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(0, 0%, 92.8%);
+    --input: hsl(0, 0%, 89.8%);
+    --ring: hsl(0, 0%, 3.9%);
+    --chart-1: hsl(12, 76%, 61%);
+    --chart-2: hsl(173, 58%, 39%);
+    --chart-3: hsl(197, 37%, 24%);
+    --chart-4: hsl(43, 74%, 66%);
+    --chart-5: hsl(27, 87%, 67%);
+    --radius: 0.5rem;
+    --sidebar-background: hsl(0, 0%, 98%);
+    --sidebar-foreground: hsl(240, 5.3%, 30%);
+    --sidebar-primary: hsl(0, 0%, 10%);
+    --sidebar-primary-foreground: hsl(0, 0%, 98%);
+    --sidebar-accent: hsl(0, 0%, 94%);
+    --sidebar-accent-foreground: hsl(0, 0%, 30%);
+    --sidebar-border: hsl(0, 0%, 91%);
+    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+.dark {
+    --background: hsl(0, 0%, 3.9%);
+    --foreground: hsl(0, 0%, 98%);
+    --card: hsl(0, 0%, 3.9%);
+    --card-foreground: hsl(0, 0%, 98%);
+    --popover: hsl(0, 0%, 3.9%);
+    --popover-foreground: hsl(0, 0%, 98%);
+    --primary: hsl(0, 0%, 98%);
+    --primary-foreground: hsl(0, 0%, 9%);
+    --secondary: hsl(0, 0%, 14.9%);
+    --secondary-foreground: hsl(0, 0%, 98%);
+    --muted: hsl(0, 0%, 6.9%);
+    --muted-foreground: hsl(0, 0%, 63.9%);
+    --accent: hsl(0, 0%, 14.9%);
+    --accent-foreground: hsl(0, 0%, 98%);
+    --destructive: hsl(0, 84%, 60%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(0, 0%, 14.9%);
+    --input: hsl(0, 0%, 14.9%);
+    --ring: hsl(0, 0%, 83.1%);
+    --chart-1: hsl(220, 70%, 50%);
+    --chart-2: hsl(160, 60%, 45%);
+    --chart-3: hsl(30, 80%, 55%);
+    --chart-4: hsl(280, 65%, 60%);
+    --chart-5: hsl(340, 75%, 55%);
+    --sidebar-background: hsl(0, 0%, 7%);
+    --sidebar-foreground: hsl(0, 0%, 80%);
+    --sidebar-primary: hsl(360, 100%, 100%);
+    --sidebar-primary-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent: hsl(0, 0%, 15.9%);
+    --sidebar-accent-foreground: hsl(240, 4.8%, 95.9%);
+    --sidebar-border: hsl(0, 0%, 15.9%);
+    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tema claro / oscuro                                                 */
+/* ------------------------------------------------------------------ */
+
+:root {
+    /* Prefijo fin- para no chocar con las variables de shadcn (--border, --accent, --muted) */
+    --fin-bg: #f8f7f4;
+    --fin-surface: #ffffff;
+    --fin-text: #111111;
+    --fin-muted: #5c5c5c;
+    --fin-accent: #d99b26;
+    --fin-border: rgb(0 0 0 / 0.08);
+    --lamp-glow: 0;
+    /* Gráficas */
+    --chart-grid: rgb(0 0 0 / 0.08);
+    --chart-axis: rgb(0 0 0 / 0.25);
+    --ring-track: rgb(0 0 0 / 0.07);
+}
+
+html.dark {
+    --fin-bg: #0c0c0e;
+    --fin-surface: #16161a;
+    --fin-text: #f5f5f7;
+    --fin-muted: #9ca3af;
+    --fin-accent: #e5a93b;
+    --fin-border: rgb(255 255 255 / 0.1);
+    --lamp-glow: 1;
+    --chart-grid: rgb(255 255 255 / 0.07);
+    --chart-axis: rgb(255 255 255 / 0.25);
+    --ring-track: rgb(255 255 255 / 0.08);
+}
+
+/*
+ * Las pantallas de finanzas se diseñaron en oscuro con clases como text-white/60 o bg-white/5.
+ * En modo claro, dentro de .fin-shell, se redefinen los colores base de Tailwind:
+ * "white" pasa a ser tinta oscura, "black" un gris suave y los tonos claros (200–400)
+ * se cambian por tonos más oscuros para que el texto se lea sobre fondo claro.
+ */
+html:not(.dark) .fin-shell {
+    --color-white: #1c1917;
+    --color-black: #a8a29e;
+    --color-stone-300: #57534e;
+    --color-amber-50: #451a03;
+    --color-amber-200: #b45309;
+    --color-amber-300: #b45309;
+    --color-orange-100: #9a3412;
+    --color-orange-200: #c2410c;
+    --color-orange-300: #c2410c;
+    --color-orange-400: #ea580c;
+    --color-emerald-200: #047857;
+    --color-emerald-300: #047857;
+    --color-emerald-400: #059669;
+    --color-teal-400: #0d9488;
+    --color-rose-200: #be123c;
+    --color-rose-300: #be123c;
+    --color-rose-400: #e11d48;
+    --color-sky-300: #0369a1;
+    --color-sky-400: #0284c7;
+    --color-yellow-300: #ca8a04;
+}
+
+/* Zonas que siempre van en oscuro (texto blanco sobre foto) o sobre color sólido */
+html:not(.dark) .fin-shell .keep-dark,
+html:not(.dark) .fin-shell .on-accent {
+    --color-white: #ffffff;
+    --color-black: #000000;
+}
+
+/* Desactiva el cross-fade por defecto de View Transitions: la onda circular hace todo */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+/* Mientras dura el cambio de tema, ninguna transición CSS compite con la captura */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: none !important;
+}
+
+/* Haz de luz cálido que se enciende en modo oscuro */
+.lamp-light-cone {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--lamp-glow);
+    transition: opacity 0.6s ease 0.15s;
+    background: radial-gradient(circle at 75% 32%, rgb(245 179 66 / 0.35) 0%, rgb(245 179 66 / 0.1) 35%, transparent 70%);
+}
+
+@layer components {
+    .glass-card {
+        background: rgb(255 255 255 / 0.06);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        backdrop-filter: blur(24px) saturate(140%);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow:
+            0 8px 32px rgb(0 0 0 / 0.28),
+            inset 0 1px 0 rgb(255 255 255 / 0.08);
+    }
+
+    /* Cristal líquido (selector segmentado e interruptor) */
+    .liquid-glass-track {
+        background: linear-gradient(180deg, rgb(18 15 13 / 0.58) 0%, rgb(32 26 22 / 0.45) 100%);
+        -webkit-backdrop-filter: blur(24px) saturate(165%);
+        backdrop-filter: blur(24px) saturate(165%);
+        border: 1px solid rgb(255 255 255 / 0.2);
+        box-shadow:
+            0 12px 30px rgb(0 0 0 / 0.35),
+            inset 0 2px 6px rgb(0 0 0 / 0.45),
+            inset 0 -1px 0 rgb(255 255 255 / 0.14);
+    }
+    .liquid-glass-pill {
+        -webkit-backdrop-filter: blur(14px) saturate(190%) contrast(108%);
+        backdrop-filter: blur(14px) saturate(190%) contrast(108%);
+        box-shadow:
+            0 8px 22px rgb(245 158 11 / 0.28),
+            0 2px 6px rgb(0 0 0 / 0.32);
+    }
+    .liquid-glass-pill-surface {
+        background: linear-gradient(135deg, rgb(254 243 199 / 0.34) 0%, rgb(245 158 11 / 0.24) 55%, rgb(217 119 6 / 0.32) 100%);
+    }
+    .liquid-glass-thumb {
+        -webkit-backdrop-filter: blur(8px) saturate(180%);
+        backdrop-filter: blur(8px) saturate(180%);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.42);
+    }
+    .liquid-glass-thumb-surface {
+        background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0%, rgb(254 243 199 / 0.78) 42%, rgb(214 211 209 / 0.58) 100%);
+        border: 1px solid rgb(255 255 255 / 0.85);
+        box-shadow: inset 0 -2px 4px rgb(120 113 108 / 0.35);
+    }
+
+    .liquid-glass-bubble {
+        -webkit-backdrop-filter: blur(10px) saturate(180%);
+        backdrop-filter: blur(10px) saturate(180%);
+        box-shadow:
+            0 8px 22px rgb(249 115 22 / 0.4),
+            0 2px 6px rgb(0 0 0 / 0.35);
+    }
+    .liquid-glass-bubble-surface {
+        background: linear-gradient(140deg, rgb(254 215 170 / 0.75) 0%, rgb(249 115 22 / 0.78) 45%, rgb(194 65 12 / 0.85) 100%);
+    }
+
+    /* Cristal en modo claro */
+    html:not(.dark) .glass-card {
+        background: rgb(255 255 255 / 0.62);
+        border-color: rgb(0 0 0 / 0.07);
+        box-shadow:
+            0 8px 30px rgb(28 25 23 / 0.07),
+            inset 0 1px 0 rgb(255 255 255 / 0.9);
+    }
+    html:not(.dark) .liquid-glass-track {
+        background: linear-gradient(180deg, rgb(255 255 255 / 0.7) 0%, rgb(245 241 236 / 0.75) 100%);
+        border-color: rgb(0 0 0 / 0.08);
+        box-shadow:
+            0 6px 18px rgb(28 25 23 / 0.06),
+            inset 0 2px 5px rgb(28 25 23 / 0.08),
+            inset 0 -1px 0 rgb(255 255 255 / 0.9);
+    }
+    html:not(.dark) .liquid-glass-pill-surface {
+        background: linear-gradient(135deg, rgb(254 243 199 / 0.85) 0%, rgb(251 191 36 / 0.55) 55%, rgb(245 158 11 / 0.6) 100%);
+    }
+    html:not(.dark) .liquid-glass-pill {
+        box-shadow:
+            0 6px 16px rgb(245 158 11 / 0.3),
+            0 1px 3px rgb(28 25 23 / 0.15);
+    }
+
+    /* Ventanas y tooltips: superficie sólida para que se lean sobre cualquier fondo */
+    .glass-dialog {
+        background: rgb(24 24 27 / 0.86);
+    }
+    .glass-tooltip {
+        background: rgb(24 24 27 / 0.92);
+        border: 1px solid rgb(255 255 255 / 0.2);
+    }
+    html:not(.dark) .glass-dialog {
+        background: rgb(255 255 255 / 0.92);
+    }
+    html:not(.dark) .glass-tooltip {
+        background: rgb(255 255 255 / 0.95);
+        border-color: rgb(0 0 0 / 0.08);
+    }
+    html:not(.dark) .fin-blobs {
+        opacity: 0.55;
+    }
+
+    /* Modo privacidad: difumina los montos dentro de [data-privacy="on"] */
+    .money {
+        transition: filter 0.3s ease;
+    }
+    [data-privacy='on'] .money {
+        filter: blur(8px);
+        user-select: none;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Controles compartidos (antes en resources/js/lib/ui.ts)             */
+/* ------------------------------------------------------------------ */
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .fin-input {
+        @apply w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white transition outline-none placeholder:text-white/40 focus:border-orange-400/60 focus:ring-2 focus:ring-orange-400/20;
+        color-scheme: light;
+    }
+    html.dark .fin-input {
+        color-scheme: dark;
+    }
+    .fin-input > option {
+        background-color: #ffffff;
+    }
+    html.dark .fin-input > option {
+        background-color: #18181b;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animaciones (antes framer-motion)                                   */
+/* ------------------------------------------------------------------ */
+
+:root {
+    /* Curvas con un pequeño rebote, parecidas a los resortes de framer-motion */
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    --ease-spring-soft: cubic-bezier(0.25, 1.25, 0.5, 1);
+}
+
+/* Tarjetas que "flotan" al pasar el mouse (whileHover y) */
+.lift,
+.lift-sm,
+.lift-xs {
+    transition: transform 0.35s var(--ease-spring);
+}
+.lift:hover {
+    transform: translateY(-5px);
+}
+.lift-sm:hover {
+    transform: translateY(-4px);
+}
+.lift-xs:hover {
+    transform: translateY(-2px);
+}
+
+/* Botones que crecen al pasar el mouse y se aplastan al presionar */
+.press {
+    transition: transform 0.25s var(--ease-spring);
+}
+.press:hover {
+    transform: scale(1.08);
+}
+.press:active {
+    transform: scale(0.92);
+}
+.press-drop {
+    transition: transform 0.25s var(--ease-spring);
+}
+.press-drop:hover {
+    transform: scale(1.06);
+}
+.press-drop:active {
+    transform: scale(1.12, 0.9);
+}
+
+/* Entrada de elementos: suben y aparecen; --i escalona el retraso */
+@keyframes fin-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+.fin-rise {
+    animation: fin-rise 0.45s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes fin-fade {
+    from {
+        opacity: 0;
+    }
+}
+.fin-fade {
+    animation: fin-fade 0.5s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Barras que crecen desde cero hasta el ancho/alto que traen en style="" */
+@keyframes fin-grow-w {
+    from {
+        width: 0;
+    }
+}
+@keyframes fin-grow-h {
+    from {
+        height: 0;
+    }
+}
+.grow-w {
+    animation: fin-grow-w 0.9s var(--ease-spring-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+.grow-h {
+    animation: fin-grow-h 0.8s var(--ease-spring-soft) backwards;
+}
+/* Barras que cambian en vivo (formularios) */
+.bar-live {
+    transition: width 0.4s var(--ease-spring-soft);
+}
+
+/* Anillo de progreso: el trazo se llena desde 0 (--c = circunferencia) */
+@keyframes fin-ring {
+    from {
+        stroke-dashoffset: var(--c);
+    }
+}
+.ring-fill {
+    animation: fin-ring 1.2s var(--ease-spring-soft) backwards;
+}
+
+/* Rebanadas del pastel: entran creciendo desde el centro */
+@keyframes fin-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+.pie-slice-in {
+    transform-box: view-box;
+    transform-origin: 110px 110px;
+    animation: fin-pop 0.6s var(--ease-spring) backwards;
+    animation-delay: calc(var(--i, 0) * 40ms);
+}
+.pie-slice {
+    transition:
+        transform 0.35s var(--ease-spring),
+        opacity 0.25s ease;
+}
+
+/* Líneas de la gráfica: se "dibujan" de izquierda a derecha (pathLength="1" en el <path>) */
+@keyframes fin-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+.chart-draw {
+    stroke-dasharray: 1;
+    animation: fin-draw 0.9s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 100ms);
+}
+
+/* Gota del selector segmentado: se desliza con rebote… */
+.liquid-pill-slot {
+    transition:
+        transform 0.5s var(--ease-spring-soft),
+        width 0.5s var(--ease-spring-soft),
+        height 0.5s var(--ease-spring-soft);
+}
+.liquid-pill-drop {
+    transition: transform 0.2s ease-out;
+}
+/* …se aplasta al presionarla… */
+.liquid-pill-drop.is-pressed {
+    transform: scale(1.14, 0.9);
+}
+/* …y se estira al cambiar de opción */
+@keyframes liquid-stretch {
+    0% {
+        transform: scale(1, 1);
+    }
+    35% {
+        transform: scale(1.24, 0.84);
+    }
+    70% {
+        transform: scale(0.94, 1.05);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+.liquid-pill-drop.is-stretching {
+    animation: liquid-stretch 0.38s ease-out;
+}
+
+/* Pulgar del interruptor */
+.liquid-thumb-slot {
+    transition: transform 0.45s var(--ease-spring);
+}
+.liquid-thumb {
+    transition: transform 0.2s ease-out;
+}
+.liquid-thumb.is-pressed {
+    transform: scale(1.32, 0.84);
+}
+@keyframes liquid-thumb-stretch {
+    0% {
+        transform: scale(1, 1);
+    }
+    35% {
+        transform: scale(1.35, 0.82);
+    }
+    70% {
+        transform: scale(0.92, 1.06);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+.liquid-thumb.is-stretching {
+    animation: liquid-thumb-stretch 0.34s ease-out;
+}
+
+/* Burbuja del menú: viaja hasta la página activa y se estira en el eje del viaje */
+.liquid-nav-bubble {
+    transition:
+        transform 0.55s var(--ease-spring-soft),
+        width 0.55s var(--ease-spring-soft),
+        height 0.55s var(--ease-spring-soft);
+}
+@keyframes liquid-travel-x {
+    0% {
+        transform: scale(1, 1);
+    }
+    35% {
+        transform: scale(1.3, 0.86);
+    }
+    70% {
+        transform: scale(0.94, 1.06);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+@keyframes liquid-travel-y {
+    0% {
+        transform: scale(1, 1);
+    }
+    35% {
+        transform: scale(0.86, 1.3);
+    }
+    70% {
+        transform: scale(1.06, 0.94);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+.is-traveling-x {
+    animation: liquid-travel-x 0.5s ease-out;
+}
+.is-traveling-y {
+    animation: liquid-travel-y 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fin-rise,
+    .fin-fade,
+    .grow-w,
+    .grow-h,
+    .ring-fill,
+    .pie-slice-in,
+    .chart-draw,
+    .is-stretching,
+    .is-traveling-x,
+    .is-traveling-y {
+        animation: none !important;
+    }
+}
